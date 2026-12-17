@@ -1,0 +1,19 @@
+[project]
+name = "hybrid-attention-recall"
+version = "0.1.0"
+description = "Does a model with fewer full-attention layers find an exact detail in a long text as well as a dense one? A small, reproducible local test."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Wladimir Galperin" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
