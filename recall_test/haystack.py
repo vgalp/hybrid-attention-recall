@@ -16,7 +16,8 @@ ROOMS = ("north hall", "south hall", "east wing", "west wing", "basement", "load
 ITEMS = ("spare cables", "paper files", "cleaning supplies", "lab glassware", "tool kits", "printer toner",
          "safety vests", "archive boxes", "first aid kits", "batteries", "folding chairs", "label rolls")
 CODE_SHAPE = re.compile(r"[A-Z][1-9][A-Z]-[0-9]{4}")
-WORDS_PER_TOKEN = 0.75  # English text runs about 0.75 words per token; used only to size the texts
+CHARS_PER_TOKEN = 3.0  # these log lines (numbers and codes) run about 3 characters a token; sizes the texts only;
+# the prompt size each model actually saw is read back from Ollama and reported
 
 
 def code(rng: random.Random) -> str:
@@ -45,7 +46,7 @@ def make_case(rng: random.Random, target_tokens: int, depth: float, case_id: str
     if not 0.0 <= depth <= 1.0:
         raise ValueError(f"depth must be between 0 and 1, not {depth}")
     sample = line(1000, ROOMS[0], ITEMS[0], "A1B-1000")
-    per_line = len(sample.split()) / WORDS_PER_TOKEN
+    per_line = (len(sample) + 1) / CHARS_PER_TOKEN
     count = max(3, round(target_tokens / per_line))
     lockers = rng.sample(range(1000, 1000 + count * 10), count)
     codes: set[str] = set()

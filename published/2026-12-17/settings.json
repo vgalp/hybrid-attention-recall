@@ -1,0 +1,21 @@
+{
+  "command": "run",
+  "models": [
+    "qwen3:4b-instruct-2507-q4_K_M",
+    "gemma3:4b"
+  ],
+  "lengths": [
+    2000,
+    8000,
+    16000
+  ],
+  "depths": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "per_cell": 10,
+  "seed": 7,
+  "ollama": "http://localhost:11434",
+  "cases": 90
+}
